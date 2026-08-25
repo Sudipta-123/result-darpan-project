@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<title>Search Result</title>
+<link rel="stylesheet" href="navbar.css">
+<link rel="stylesheet" href="footer.css">
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f4f4;
+margin:0;
+}
+
+.Cont{
+width:400px;
+margin:auto;
+background:white;
+padding:20px;
+margin-top:25px;
+border-radius:10px;
+text-align:center;
+}
+
+input{
+width:90%;
+padding:10px;
+margin:10px 0;
+}
+
+button{
+padding:10px;
+width:95%;
+background:blue;
+color:white;
+border:none;
+cursor:pointer;
+border-radius:5px;
+font-size:17px;
+}
+
+button:hover{
+background-color:#007bff;
+}
+
+/* table */
+table{
+width:90%;
+margin:30px auto;
+border-collapse:collapse;
+}
+
+th,td{
+border:1px solid black;
+padding:8px;
+text-align:center;
+}
+
+th{
+background:green;
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="menu">
+<ul>
+<li><a href="signup.html">Signup</a></li>
+<li><a href="login.html">Login</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="addResult.html">Add Result</a></li>
+<li><a href="resultList.html">Result List</a></li>
+</ul>
+</div>
+
+<div class="Cont">
+<h2>Search Result</h2>
+
+<form onsubmit="return search()">
+<input type="text" id="regno" placeholder="Enter Registration no." required>
+<button type="submit">Search</button>
+</form>
+
+</div>
+
+<!-- 🔥 result show -->
+<div id="resultBox"></div>
+
+<script>
+
+function search(){
+
+let reg = document.getElementById("regno").value;
+
+fetch("http://localhost:5000/results")
+.then(res=>res.json())
+.then(data=>{
+
+let student = data.find(d => d.regno == reg);
+
+if(!student){
+alert("Result not found");
+document.getElementById("resultBox").innerHTML = "";
+return false;
+}
+
+let html = `
+<table>
+<tr>
+<th>Name</th>
+<th>Reg no</th>
+<th>Bengali</th>
+<th>English</th>
+<th>Math</th>
+<th>History</th>
+<th>Geography</th>
+<th>Biology</th>
+<th>Physics</th>
+<th>Total</th>
+<th>Status</th>
+</tr>
+
+<tr>
+<td>${student.name}</td>
+<td>${student.regno}</td>
+<td>${student.bengali}</td>
+<td>${student.english}</td>
+<td>${student.math}</td>
+<td>${student.history}</td>
+<td>${student.geography}</td>
+<td>${student.biology}</td>
+<td>${student.physics}</td>
+<td>${student.total}</td>
+<td>${student.status}</td>
+</tr>
+</table>
+`;
+
+document.getElementById("resultBox").innerHTML = html;
+
+})
+.catch(()=>{
+alert("Server problem");
+});
+
+return false;
+}
+
+</script>
+
+<br><br><br><br><br><br><br>
+
+<!-- ✅ FOOTER BACK -->
+<div class="footer">
+
+<div class="footer-box">
+<h3>Quick link</h3>
+
+<p><a href="contact.html">Contact page</a></p>
+<p><a href="addResult.html">Add result</a></p>
+<p><a href="resultList.html">Result list</a></p>
+<p><a href="searchResult.html">Search list</a></p>
+<p><a href="login.html">Let's login</a></p>
+
+</div>
+
+<div class="footer-box">
+<h3>Address</h3>
+<p>Name: Bajirao Public School</p>
+<p>Place: Pune, Maharastra</p>
+<p>Email: BPS1999@gmail.com</p>
+<p>Mobile: 9123455678</p>
+<p>Time: 11:00 AM to 4:00 PM</p>
+</div>
+
+<div class="footer-box">
+<h3>Find Us</h3>
+<img src="https://techcrunch.com/wp-content/uploads/2022/07/GettyImages-1392356345.jpg">
+</div>
+
+</div>
+
+</body>
+</html>

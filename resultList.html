@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<title>Result List</title>
+<link rel="stylesheet" href="navbar.css">
+<link rel="stylesheet" href="footer.css">
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f4f4;
+margin:0;
+}
+
+table{
+width:80%;
+margin:auto;
+border-collapse:collapse;
+background:white;
+margin-top:40px;
+}
+
+th,td{
+padding:10px;
+border:1px solid black;
+text-align:center;
+}
+
+th{
+background:#4CAF50;
+color:white;
+}
+
+</style>
+
+<script>
+
+function loadData(){
+
+fetch("http://localhost:5000/results")
+.then(res=>res.json())
+.then(data=>{
+
+let rows="";
+
+data.forEach(d=>{
+rows+=`
+<tr>
+<td>${d.name}</td>
+<td>${d.regno}</td>
+<td>${d.bengali}</td>
+<td>${d.english}</td>
+<td>${d.math}</td>
+<td>${d.history}</td>
+<td>${d.geography}</td>
+<td>${d.biology}</td>
+<td>${d.physics}</td>
+<td>${d.total}</td>
+<td>${d.status}</td>
+</tr>
+`;
+});
+
+document.getElementById("tbody").innerHTML=rows;
+
+});
+
+}
+
+window.onload=loadData;
+
+</script>
+
+</head>
+
+<body>
+
+<div id="menu">
+<ul>
+<li><a href="signup.html">Signup</a></li>
+<li><a href="login.html">Login</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="addResult.html">Add Result</a></li>
+<li><a href="searchResult.html">Search Result</a></li>
+</ul>
+</div>
+
+<h2 style="text-align:center; margin-top:30px;">Student Result List</h2>
+
+<table>
+<tr>
+<th>Name</th>
+<th>Reg. no.</th>
+<th>Bengali</th>
+<th>English</th>
+<th>Math</th>
+<th>History</th>
+<th>Geography</th>
+<th>Biology</th>
+<th>Physics</th>
+<th>Total</th>
+<th>Status</th>
+</tr>
+
+<tbody id="tbody"></tbody>
+
+</table>
+
+
+
+
+
+<br><br><br><br><br><br><br><br><br><br>
+<div class="footer">
+
+<div class="footer-box">
+<h3>Quick link</h3>
+
+<p><a href="contact.html">Contact page</a></p>
+<p><a href="addResult.html">Add result</a></p>
+<p><a href="resultList.html">Result list</a></p>
+<p><a href="searchResult.html">Search list</a></p>
+<p><a href="login.html">Let's login</a></p>
+
+
+
+</div>
+
+<div class="footer-box">
+<h3>Address</h3>
+<p>Name: Bajirao Public School</p>
+<p>Place: Pune, Maharastra</p>
+<p>Email: BPS1999@gmail.com</p>
+<p>Mobile: 9123455678</p>
+<p>Time: 11:00 AM to 4:00 PM </p>
+</div>
+
+<div class="footer-box">
+<h3>Find Us</h3>
+<img src="https://techcrunch.com/wp-content/uploads/2022/07/GettyImages-1392356345.jpg">
+</div>
+
+</div>
+
+</body>
+</html>

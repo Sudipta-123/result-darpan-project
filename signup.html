@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Signup Page</title>
+
+<style>
+body{
+font-family: Arial;
+background:#f4f4f4;
+margin:0;
+}
+
+.box1{
+width:400px;
+margin:auto;
+background:white;
+padding:30px;
+margin-top:20px;
+margin-bottom:20px;
+border-radius:10px;
+}
+
+input, select{
+width:95%;
+padding:10px;
+margin:10px 0;
+border:1px solid black;
+}
+
+.B{
+width:100%;
+padding:10px;
+margin-top:10px;
+background:blue;
+color:white;
+border:none;
+cursor:pointer;
+font-size:17px;
+border-radius:5px;
+}
+
+button:hover{
+background-color:#007bff;
+transform:scale(0.98);
+}
+
+h2{
+color:blue;
+text-align:center;
+}
+
+h1{
+text-align:center;
+font-size:36px;
+}
+</style>
+
+<script>
+
+function signup(){
+
+let name=document.getElementById("username").value;
+let email=document.getElementById("email").value;
+let phone=document.getElementById("phone").value;
+let password=document.getElementById("password").value;
+let role=document.getElementById("role").value;
+let userId=document.getElementById("userId").value;
+
+fetch("http://localhost:5000/signup",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+username:name,
+email:email,
+phone:phone,
+password:password,
+role:role,
+userId:userId
+})
+
+})
+
+.then(res=>res.text())
+.then(data=>{
+
+alert(data);
+
+// as a role entry
+localStorage.setItem("role", role);
+
+window.location.href="login.html";
+
+})
+
+.catch(err=>console.log(err));
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="box1">
+
+<h2>Welcome to ResultDarpan</h2>
+<h1>Sign up Page</h1>
+
+<form onsubmit="signup(); return false;">
+
+<label>UserName:</label>
+<input type="text" id="username" placeholder="Enter your name" required>
+
+<label>Email:</label>
+<input type="email" id="email" placeholder="Enter your email" required>
+
+<label>Phone:</label>
+<input type="tel" id="phone" placeholder="Enter your phone number" required>
+
+<label>Password:</label>
+<input type="password" id="password" placeholder="Enter your password" required>
+
+<label>Select Role:</label>
+<select id="role" required>
+<option>Teacher</option>
+<option>Student</option>
+</select>
+
+<label>ID / Registration no:</label>
+<input type="text" id="userId" placeholder="Enter your ID" required>
+
+<button type="submit" class="B">Sign up</button>
+
+<button type="button" class="B" onclick="window.location.href='login.html'">
+Already have an account? Log In
+</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
+
+

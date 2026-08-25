@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<title>Login</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f4f4;
+margin:0;
+}
+
+.A{
+width:400px;
+margin:auto;
+background:white;
+padding:40px;
+margin-top:40px;
+border-radius:10px;
+}
+
+h2{
+color:blue;
+text-align:center;
+margin-bottom:5px;
+}
+
+h1{
+text-align:center;
+font-size:36px;
+margin-top:0;
+margin-bottom:25px;
+}
+
+label{
+font-size:18px;
+}
+
+input{
+width:95%;
+padding:10px;
+margin:10px 0;
+border:1px solid black;
+}
+
+button{
+width:100%;
+padding:10px;
+margin-top:10px;
+background:blue;
+color:white;
+border:none;
+cursor:pointer;
+font-size:17px;
+border-radius:5px;
+}
+
+button:hover{
+background-color:#007bff;
+transform:scale(0.98);
+}
+
+</style>
+
+<script>
+
+function login(){
+
+let id=document.getElementById("loginId").value;
+let pass=document.getElementById("loginPass").value;
+
+fetch("http://localhost:5000/login",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+userId:id,
+password:pass
+})
+
+})
+
+.then(res=>res.json())
+.then(data=>{
+
+if(data.message === "Login success"){
+
+alert("Login Successful");
+
+// role save
+localStorage.setItem("role", data.role);
+
+window.location.href="resultList.html";
+
+}else{
+
+alert("Wrong ID or Password");
+
+}
+
+})
+
+.catch(err=>console.log(err));
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="A">
+
+<h2>Welcome to ResultDarpan</h2>
+<h1>Login Page</h1>
+
+<!-- ✅ FORM START -->
+<form onsubmit="login(); return false;">
+
+<label>ID/Roll:</label>
+<input type="text" id="loginId" placeholder="Enter your ID / Registration no." required>
+
+<label>Password:</label>
+<input type="password" id="loginPass" placeholder="Enter your password" required>
+
+<button type="submit">Login</button>
+
+<button type="button" onclick="window.location.href='signup.html'">
+Don't have an account? Sign up
+</button>
+
+</form>
+<!-- ✅ FORM END -->
+
+</div>
+
+</body>
+</html>

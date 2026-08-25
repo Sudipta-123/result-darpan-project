@@ -1,0 +1,39 @@
+#menu{
+position:fixed;
+top:0;
+width:100%;
+z-index:1000;
+}
+
+#menu ul{
+list-style:none;
+margin:0;
+padding:0;
+background:black;
+overflow:hidden;
+}
+
+#menu ul li{
+float:left;
+width:16.60%;
+text-align:center;
+border-right:1px solid white;
+}
+
+#menu ul li a{
+display:block;
+color:white;
+text-decoration:none;
+padding:12px;
+font-size:18px;
+}
+
+#menu ul li a:hover{
+background:green;
+}
+
+/* Navbar এর নিচে content শুরু করার জন্য */
+body{
+margin:0;
+padding-top:50px;
+}
